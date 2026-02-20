@@ -1,0 +1,21 @@
+.mural {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  margin: 1rem 0 2rem;
+}
+
+.d-flex {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+.sem-pensamentos {
+  text-align: center;
+  font-size: 2rem;
+  padding: 2rem 0 5rem;
+}/*# sourceMappingURL=listar-pensamento.component.css.map */

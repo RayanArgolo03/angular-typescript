@@ -1,0 +1,40 @@
+<div
+  class="pensamento {{ pensamentoAtual.modeloSelecionado }} ff-roboto-mono"
+  [ngClass]="pensamentoGrande ? 'pensamento-g' : 'pensamento-p'"
+>
+  <img
+    src="{{ pensamentoAtual.modeloSelecionado }}.png"
+    alt="Aspas coloridas"
+  />
+  <p class="conteudo">
+    {{ pensamentoAtual.pensamento }}
+  </p>
+  <p class="autoria">
+    <b>{{ pensamentoAtual.autoria }}</b>
+  </p>
+  <div class="acoes">
+    <button class="botao-editar">
+      <img
+        src="icone-editar.png"
+        [routerLink]="['/pensamentos', pensamentoAtual.id]"
+        alt="Ícone de editar"
+      />
+    </button>
+    <button
+      class="botao-excluir"
+      (click)="excluirPensamento()"
+      alt="Ícone de excluir"
+    >
+      <img
+        src="icone-excluir.png"
+        alt="Ícone de excluir"
+      />
+    </button>
+    <button
+      class="botao-f"
+      (click)="favoritarPensamento()"
+    >
+      <h2>{{ favoritado ? "❤️" : "💔" }}</h2>
+    </button>
+  </div>
+</div>

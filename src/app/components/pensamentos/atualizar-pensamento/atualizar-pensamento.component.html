@@ -1,0 +1,137 @@
+<section class="container criar-pensamentos ff-inter">
+  <h1>Atualize o <br />pensamento</h1>
+  <form
+    [formGroup]="form"
+    (ngSubmit)="atualizarPensamento()"
+  >
+    <label for="pensamento">Pensamento</label>
+    <input
+      type="text"
+      class="input"
+      id="pensamento"
+      placeholder="Digite um pensamento"
+      formControlName="pensamento"
+      appTrincaString
+    />
+
+    <app-control-container controlName="pensamento"> </app-control-container>
+    <label for="autoria">Autoria</label>
+    <input
+      type="text"
+      class="input"
+      id="autoria"
+      name="autoria"
+      placeholder="Digite a autoria"
+      formControlName="autoria"
+      appTrincaString
+    />
+    <app-control-container
+      controlName="autoria"
+      [minLength]="tamanhoMinimoAutoria"
+      [maxLength]="tamanhoMaximoAutoria"
+    >
+    </app-control-container>
+    <div class="label-container-radio">
+      <label for="modelo">Selecione o modelo do card:</label>
+      <div class="container-radio">
+        <div class="radio-modelo">
+          <label for="modelo1">
+            <input
+              type="radio"
+              id="modelo1"
+              value="modelo1"
+              formControlName="modeloSelecionado"
+            />
+            <div class="custom-radio">
+              <span></span>
+            </div>
+            <span>Modelo 1</span>
+          </label>
+          <div class="modelo modelo1 ff-roboto-mono">
+            <img
+              src="modelo1.png"
+              alt="Aspas azuis"
+            />
+            <p class="conteudo">{{ getMensagemIdeiaCard() }}</p>
+            <p class="autoria">
+              <b>{{ getMensagemAutoriaCard() }}</b>
+            </p>
+          </div>
+        </div>
+        <div class="radio-modelo">
+          <label for="modelo2">
+            <input
+              type="radio"
+              id="modelo2"
+              value="modelo2"
+              formControlName="modeloSelecionado"
+            />
+            <div class="custom-radio">
+              <span></span>
+            </div>
+            <span>Modelo 2</span>
+          </label>
+          <div class="modelo modelo2 ff-roboto-mono">
+            <img
+              src="modelo2.png"
+              alt="Aspas azuis"
+            />
+            <p class="conteudo">{{ getMensagemIdeiaCard() }}</p>
+            <p class="autoria">
+              <b>{{ getMensagemAutoriaCard() }}</b>
+            </p>
+          </div>
+        </div>
+        <div class="radio-modelo">
+          <label for="modelo3">
+            <input
+              type="radio"
+              id="modelo3"
+              value="modelo3"
+              formControlName="modeloSelecionado"
+            />
+            <div class="custom-radio">
+              <span></span>
+            </div>
+            <span>Modelo 3</span>
+          </label>
+          <div class="modelo modelo3 ff-roboto-mono">
+            <img
+              src="modelo3.png"
+              alt="Aspas azuis"
+            />
+            <p class="conteudo">{{ getMensagemIdeiaCard() }}</p>
+            <p class="autoria">
+              <b>{{ getMensagemAutoriaCard() }}</b>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="botao-form-div">
+        <button
+          type="submit"
+          class="botao-padrao ff-roboto-mono"
+          (click)="atualizarPensamento()"
+          [disabled]="form.invalid"
+        >
+          Atualizar
+        </button>
+        <button
+          type="button"
+          class="botao-padrao ff-roboto-mono"
+          style="background-color: red"
+          *ngIf="modeloSelecionado"
+          (click)="limparModelo()"
+        >
+          Limpar</button
+        ><button
+          type="button"
+          class="botao-padrao ff-roboto-mono"
+          routerLink="/pensamentos"
+        >
+          Pensamentos
+        </button>
+      </div>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,19 @@
+<ng-container *ngIf="control.invalid">
+  <ul>
+    <li class="mensagem-erro" *ngIf="control.hasError('required')">
+      &#9888; Este Campo é obrigatório!
+    </li>
+    <li class="mensagem-erro" *ngIf="control.hasError('email')">
+      &#9888; Endereço de E-mail inválido!
+    </li>
+    <li class="mensagem-erro" *ngIf="control.hasError('minlength') && minLength">
+      &#9888; Este campo deve ter ao menos {{ minLength }} caracteres!
+    </li>
+    <li class="mensagem-erro" *ngIf="control.hasError('maxlength') && maxLength">
+      &#9888; Este campo deve ter no máximo {{ maxLength }} caracteres!
+    </li>
+    <li class="mensagem-erro" *ngIf="control.hasError('pattern')">
+      &#9888; Padrão inválido!
+    </li>
+  </ul>
+</ng-container>

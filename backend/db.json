@@ -1,0 +1,21 @@
+
+{
+  "pensamentos": [
+    {
+      "id": 1,
+      "pensamento": "asaa",
+      "autoria": "sasasasas",
+      "modeloSelecionado": "modelo3",
+      "dataCriacao": "2026-02-20T21:53:50.299Z",
+      "favoritado": false
+    },
+    {
+      "id": 2,
+      "pensamento": "as",
+      "autoria": "as",
+      "modeloSelecionado": "modelo1",
+      "dataCriacao": "2026-02-20T21:53:43.756Z",
+      "favoritado": false
+    }
+  ]
+}

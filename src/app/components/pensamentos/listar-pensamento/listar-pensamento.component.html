@@ -1,0 +1,65 @@
+<section class="container">
+  <header class="d-flex">
+    <input
+      type="search"
+      class="filtro"
+      placeholder="Digite o autor/pensamento"
+      autofocusAngular
+      appTrincaString
+      [(ngModel)]="filtroAutoria"
+      (keyup.enter)="listarPensamentoPorFiltro('autoria', filtroAutoria)"
+    />
+    <h2 class="ff-inter">Meu Mural</h2>
+    <div class="botoes">
+      <button
+        *ngIf="temPensamento()"
+        [disabled]="!paginacaoService.hasPaginaAnterior"
+        class="botao-padrao"
+        (click)="paginaAnterior()"
+      >
+        < Anterior
+      </button>
+      <button
+        class="botao-padrao"
+        [routerLink]="homeRouter"
+      >
+        Inicio
+      </button>
+      <button
+        class="botao-padrao"
+        (click)="listarFavoritos()"
+      >
+        {{ favoritados ? "Todos" : "Favoritados" }}
+      </button>
+      <button
+        *ngIf="temPensamento()"
+        [disabled]="!paginacaoService.hasProximaPagina"
+        class="botao-padrao"
+        (click)="proximaPagina()"
+      >
+        Próx >
+      </button>
+    </div>
+  </header>
+
+  <ng-container *ngIf="carregando; else conteudo">
+    <div class="ff-inter sem-pensamentos">Carregando pensamentos..</div>
+  </ng-container>
+
+  <ng-template #conteudo>
+    <div
+      class="mural"
+      *ngIf="temPensamento(); else semPensamentos"
+    >
+      <div *ngFor="let p of pensamentos; trackBy: trackByFn">
+        <app-pensamento-modelo [pensamentoAtual]="p"></app-pensamento-modelo>
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-template #semPensamentos>
+    <div class="ff-inter sem-pensamentos">
+      <p>Sem pensamentos! Retorne ao início!</p>
+    </div>
+  </ng-template>
+</section>
